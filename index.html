@@ -884,6 +884,65 @@ p{margin:0 0 1em}
   .person{padding-left:6px!important;padding-right:6px!important}
   .person .role{white-space:nowrap;font-size:.68rem;padding:3px 7px;max-width:100%}
 }
+
+/* Hero: rolling strip of invited speakers along the bottom edge */
+.hero-show .hero-center{padding-top:104px;padding-bottom:132px}
+.hero-show .scroll-cue{display:none}
+.spk-marquee{position:absolute;left:0;right:0;bottom:0;z-index:3;height:84px;display:flex;align-items:center;background:rgba(13,18,38,.6);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);border-top:1px solid rgba(255,255,255,.14)}
+.spkm-label{flex:none;display:flex;align-items:center;gap:10px;height:100%;padding:0 22px 0 clamp(16px,3vw,40px);color:#fff;text-decoration:none;border-right:1px solid rgba(255,255,255,.14)}
+.spkm-label b{font-size:1.9rem;font-weight:600;line-height:1;letter-spacing:-.03em}
+.spkm-label span{font-size:.74rem;line-height:1.25;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+.spkm-view{flex:1;min-width:0;height:100%;display:flex;align-items:center;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.spkm-track{display:flex;width:max-content;list-style:none;margin:0;padding:0;animation:spkm-roll 75s linear infinite}
+.spkm-track li{flex:none;margin-right:12px}
+.spk-marquee:hover .spkm-track,.spk-marquee:focus-within .spkm-track{animation-play-state:paused}
+@keyframes spkm-roll{to{transform:translateX(-50%)}}
+.spkm-item{display:flex;align-items:center;gap:10px;padding:5px 18px 5px 5px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;text-decoration:none;white-space:nowrap;transition:background-color .2s}
+.spkm-item:hover,.spkm-item:focus-visible{background:rgba(255,255,255,.2);color:#fff}
+.spkm-item img{flex:none;width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.spkm-item b{display:block;font-size:.92rem;font-weight:600;line-height:1.2}
+.spkm-item small{display:block;font-size:.76rem;line-height:1.25;color:rgba(255,255,255,.75)}
+.hero-show .slide-cap{bottom:96px}
+.hero-show .dots{bottom:100px}
+.hero-show.photo-mode .slide-cap{bottom:100px}
+@media (max-width:640px){
+  .hero-show .hero-center{padding-top:76px!important;padding-bottom:96px!important}
+  .hero-show .hero-info{margin-top:12px}
+  .hero-show .hero-info li{padding:6px 12px}
+  .hero-show .hero-ctas{margin-top:12px}
+  .hero-show .hero-count{margin-top:10px}
+  .spk-marquee{height:68px}
+  .spkm-label{display:none}
+  .spkm-view{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .spkm-track{animation-duration:60s}
+  .spkm-track li{margin-right:8px}
+  .spkm-item{gap:8px;padding:4px 14px 4px 4px}
+  .spkm-item img{width:38px;height:38px}
+  .spkm-item b{font-size:.82rem}
+  .spkm-item small{font-size:.7rem}
+  .hero-show .slide-cap,.hero-show.photo-mode .slide-cap{display:none}
+  .hero-show .dots{bottom:78px}
+}
+/* short laptop screens: keep the hero, strip included, within one screen */
+@media (min-width:641px) and (max-height:760px){
+  .hero-show .hero-center{padding-top:84px;padding-bottom:112px}
+  .hero-show h1{font-size:clamp(2.1rem,7.2vh,4.6rem)!important}
+  .hero-eyebrow{margin-bottom:6px}
+  .hero-code{margin-top:6px;font-size:clamp(1.4rem,4.4vh,2.3rem)}
+  .hero-info{margin-top:16px}
+  .hero-info li{padding:8px 14px}
+  .hero-show .hero-ctas{margin-top:14px}
+  .hero-show .hero-count{margin-top:12px;padding-top:6px;padding-bottom:6px}
+  .spk-marquee{height:72px}
+  .spkm-item img{width:40px;height:40px}
+  .hero-show .dots{bottom:86px}
+  .hero-show .slide-cap,.hero-show.photo-mode .slide-cap{bottom:82px}
+}
+@media (prefers-reduced-motion:reduce){
+  .spkm-track{animation:none}
+  .spkm-view{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .spkm-track li[aria-hidden="true"]{display:none}
+}
 </style>
 </head>
 <body class="no-js">
@@ -969,6 +1028,10 @@ p{margin:0 0 1em}
   <button type="button" class="hero-arrow prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
   <button type="button" class="hero-arrow next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
   <a class="scroll-cue" href="#techniques-band" aria-label="Scroll down"><span></span></a>
+  <div class="spk-marquee" role="region" aria-label="Invited speakers">
+    <a class="spkm-label" href="#speakers"><b>17</b><span>invited<br>speakers</span></a>
+    <div class="spkm-view"><ul class="spkm-track"><li><a class="spkm-item" href="#speakers"><img src="img/73e84eab04.webp" alt="" width="44" height="44"><span><b>Prof. Kallol Kumar Ghosh</b><small>Pt. R.S. University, Raipur</small></span></a></li><li><a class="spkm-item" href="#speakers"><img src="img/3a7002b3b4.webp" alt="" width="44" height="44"><span><b>Prof. Chandra Shekhar Purohit</b><small>NISER, Bhubaneswar</small></span></a></li><li><a class="spkm-item" href="#speakers"><img src="img/f36f54f60a.webp" alt="" width="44" height="44"><span><b>Prof. Ram Naresh Mahaling</b><small>Sambalpur University</small></span></a></li><li><a class="spkm-item" href="#speakers"><img src="img/fcdc850804.webp" alt="" width="44" height="44"><span><b>Prof. Banarji Behera</b><small>Sambalpur University</small></span></a></li><li><a class="spkm-item" href="#speakers"><img src="img/bc84c36250.webp" alt="" width="44" height="44"><span><b>Prof. Gokarneswar Sahoo</b><small>NIT Rourkela</small></span></a></li><li><a class="spkm-item" href="#speakers"><img src="img/105ba1e311.webp" alt="" width="44" height="44"><span><b>Prof. Harekrushna Sahoo</b><small>NIT Rourkela</small></span></a></li><li><a class="spkm-item" href="#speakers"><img src="img/147114eacc.webp" alt="" width="44" height="44"><span><b>Dr. Bigyan Ranjan Jali</b><small>VSSUT, Burla</small></span></a></li><li><a class="spkm-item" href="#speakers"><img src="img/791b5dc60c.webp" alt="" width="44" height="44"><span><b>Prof. Achyut Kumar Panda</b><small>VSSUT, Burla</small></span></a></li><li><a class="spkm-item" href="#speakers"><img src="img/a3eea41a54.webp" alt="" width="44" height="44"><span><b>Dr. Kshirodra Patra</b><small>Ph.D., CSIR–NCL, Pune</small></span></a></li><li><a class="spkm-item" href="#speakers"><img src="img/cfc82b702c.webp" alt="" width="44" height="44"><span><b>Dr. Smruti Ranjan Rout</b><small>Aeronautics College, Sunabeda</small></span></a></li><li><a class="spkm-item" href="#speakers"><img src="img/705eb0e0a2.webp" alt="" width="44" height="44"><span><b>Dr. Dillip Sahu</b><small>Shreeram College, Rampur</small></span></a></li><li><a class="spkm-item" href="#speakers"><img src="img/ad1584f69e.webp" alt="" width="44" height="44"><span><b>Prof. Hirak Chokraborty</b><small>Sambalpur University</small></span></a></li><li><a class="spkm-item" href="#speakers"><img src="img/6e97874ad5.webp" alt="" width="44" height="44"><span><b>Dr. Sushil Kumar Sahu</b><small>Visva-Bharati</small></span></a></li><li><a class="spkm-item" href="#speakers"><img src="img/9086400ffd.webp" alt="" width="44" height="44"><span><b>Dr. Tusharkanta Sahu</b><small>Uppsala University, Sweden</small></span></a></li><li><a class="spkm-item" href="#speakers"><img src="img/36d1514583.webp" alt="" width="44" height="44"><span><b>Dr. Raghaba Sahu</b><small>Covvalent Pvt. Ltd., Hyderabad</small></span></a></li><li><a class="spkm-item" href="#speakers"><img src="img/988d1a363b.webp" alt="" width="44" height="44"><span><b>Dr. Balaram Pradhan</b><small>Attabira College</small></span></a></li><li><a class="spkm-item" href="#speakers"><img src="img/f75932e44a.webp" alt="" width="44" height="44"><span><b>Dr. Aditya Purohit</b><small>Vedic Degree College, Sason</small></span></a></li><li aria-hidden="true"><a class="spkm-item" href="#speakers" tabindex="-1"><img src="img/73e84eab04.webp" alt="" width="44" height="44"><span><b>Prof. Kallol Kumar Ghosh</b><small>Pt. R.S. University, Raipur</small></span></a></li><li aria-hidden="true"><a class="spkm-item" href="#speakers" tabindex="-1"><img src="img/3a7002b3b4.webp" alt="" width="44" height="44"><span><b>Prof. Chandra Shekhar Purohit</b><small>NISER, Bhubaneswar</small></span></a></li><li aria-hidden="true"><a class="spkm-item" href="#speakers" tabindex="-1"><img src="img/f36f54f60a.webp" alt="" width="44" height="44"><span><b>Prof. Ram Naresh Mahaling</b><small>Sambalpur University</small></span></a></li><li aria-hidden="true"><a class="spkm-item" href="#speakers" tabindex="-1"><img src="img/fcdc850804.webp" alt="" width="44" height="44"><span><b>Prof. Banarji Behera</b><small>Sambalpur University</small></span></a></li><li aria-hidden="true"><a class="spkm-item" href="#speakers" tabindex="-1"><img src="img/bc84c36250.webp" alt="" width="44" height="44"><span><b>Prof. Gokarneswar Sahoo</b><small>NIT Rourkela</small></span></a></li><li aria-hidden="true"><a class="spkm-item" href="#speakers" tabindex="-1"><img src="img/105ba1e311.webp" alt="" width="44" height="44"><span><b>Prof. Harekrushna Sahoo</b><small>NIT Rourkela</small></span></a></li><li aria-hidden="true"><a class="spkm-item" href="#speakers" tabindex="-1"><img src="img/147114eacc.webp" alt="" width="44" height="44"><span><b>Dr. Bigyan Ranjan Jali</b><small>VSSUT, Burla</small></span></a></li><li aria-hidden="true"><a class="spkm-item" href="#speakers" tabindex="-1"><img src="img/791b5dc60c.webp" alt="" width="44" height="44"><span><b>Prof. Achyut Kumar Panda</b><small>VSSUT, Burla</small></span></a></li><li aria-hidden="true"><a class="spkm-item" href="#speakers" tabindex="-1"><img src="img/a3eea41a54.webp" alt="" width="44" height="44"><span><b>Dr. Kshirodra Patra</b><small>Ph.D., CSIR–NCL, Pune</small></span></a></li><li aria-hidden="true"><a class="spkm-item" href="#speakers" tabindex="-1"><img src="img/cfc82b702c.webp" alt="" width="44" height="44"><span><b>Dr. Smruti Ranjan Rout</b><small>Aeronautics College, Sunabeda</small></span></a></li><li aria-hidden="true"><a class="spkm-item" href="#speakers" tabindex="-1"><img src="img/705eb0e0a2.webp" alt="" width="44" height="44"><span><b>Dr. Dillip Sahu</b><small>Shreeram College, Rampur</small></span></a></li><li aria-hidden="true"><a class="spkm-item" href="#speakers" tabindex="-1"><img src="img/ad1584f69e.webp" alt="" width="44" height="44"><span><b>Prof. Hirak Chokraborty</b><small>Sambalpur University</small></span></a></li><li aria-hidden="true"><a class="spkm-item" href="#speakers" tabindex="-1"><img src="img/6e97874ad5.webp" alt="" width="44" height="44"><span><b>Dr. Sushil Kumar Sahu</b><small>Visva-Bharati</small></span></a></li><li aria-hidden="true"><a class="spkm-item" href="#speakers" tabindex="-1"><img src="img/9086400ffd.webp" alt="" width="44" height="44"><span><b>Dr. Tusharkanta Sahu</b><small>Uppsala University, Sweden</small></span></a></li><li aria-hidden="true"><a class="spkm-item" href="#speakers" tabindex="-1"><img src="img/36d1514583.webp" alt="" width="44" height="44"><span><b>Dr. Raghaba Sahu</b><small>Covvalent Pvt. Ltd., Hyderabad</small></span></a></li><li aria-hidden="true"><a class="spkm-item" href="#speakers" tabindex="-1"><img src="img/988d1a363b.webp" alt="" width="44" height="44"><span><b>Dr. Balaram Pradhan</b><small>Attabira College</small></span></a></li><li aria-hidden="true"><a class="spkm-item" href="#speakers" tabindex="-1"><img src="img/f75932e44a.webp" alt="" width="44" height="44"><span><b>Dr. Aditya Purohit</b><small>Vedic Degree College, Sason</small></span></a></li></ul></div>
+  </div>
 </section>
 
 <section class="techband" id="techniques-band" aria-label="Techniques covered">
