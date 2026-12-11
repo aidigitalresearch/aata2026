@@ -478,7 +478,7 @@ p{margin:0 0 1em}
 }
 
 
-/* Speakers: a programme board, one column per day, each with a calendar tile */
+/* Speakers: a programme board, one row per day (calendar header, then a row of speaker cards) */
 #speakers > .wrap{background:linear-gradient(155deg,#F1EEFE 0%,#EEF3FE 38%,#EAF7F5 72%,#FFF6E6 100%);position:relative;overflow:hidden}
 #speakers > .wrap::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:conic-gradient(from 90deg,var(--sp-1),var(--sp-2),var(--sp-3),var(--sp-4),var(--sp-5),var(--sp-6),var(--sp-7),var(--sp-1));opacity:.12;-webkit-mask:radial-gradient(circle,transparent 150px,#000 152px,#000 210px,transparent 212px);mask:radial-gradient(circle,transparent 150px,#000 152px,#000 210px,transparent 212px)}
 #speakers .sec-head{position:relative}
@@ -486,41 +486,40 @@ p{margin:0 0 1em}
 .spk-stats li{background:rgba(255,255,255,.75);backdrop-filter:blur(6px);border-radius:var(--r-m);padding:16px 20px;box-shadow:0 0 0 1px rgba(18,26,61,.06)}
 .spk-stats b{display:block;font-size:clamp(1.9rem,3vw,2.6rem);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .spk-stats span{display:block;color:var(--muted);font-size:.92rem;margin-top:6px}
-.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch;position:relative}
-.day{--d1:#2E2F8A;--d2:#6A3FE0;--dt:#EEEAFD;background:#fff;border-radius:var(--r-l);padding:0 0 14px;box-shadow:0 24px 50px -34px rgba(18,26,61,.45),0 0 0 1px rgba(18,26,61,.06);overflow:hidden}
+.days{display:flex;flex-direction:column;gap:18px;position:relative}
+.day{--d1:#2E2F8A;--d2:#6A3FE0;--dt:#EEEAFD;background:#fff;border-radius:var(--r-l);padding:0;box-shadow:0 24px 50px -34px rgba(18,26,61,.45),0 0 0 1px rgba(18,26,61,.06);overflow:hidden}
 .day:nth-child(2){--d1:#1F6FEB;--d2:#0EA5B7;--dt:#E5F1FD}
 .day:nth-child(3){--d1:#1E8A43;--d2:#E0A100;--dt:#EAF6E6}
-.day-h{display:flex;align-items:center;gap:16px;padding:20px 20px 18px;background:linear-gradient(120deg,var(--d1),var(--d2));color:#fff;position:relative}
-.cal{width:66px;flex:none;border-radius:14px;background:#fff;color:var(--ink);text-align:center;overflow:hidden;box-shadow:0 10px 20px -10px rgba(0,0,0,.45)}
+.day-h{display:flex;align-items:center;gap:16px;padding:14px 22px;background:linear-gradient(120deg,var(--d1),var(--d2));color:#fff;position:relative}
+.cal{width:60px;flex:none;border-radius:14px;background:#fff;color:var(--ink);text-align:center;overflow:hidden;box-shadow:0 10px 20px -10px rgba(0,0,0,.45)}
 .cal i{display:block;font-style:normal;font-size:.72rem;font-weight:600;letter-spacing:.04em;color:#fff;background:var(--d1);padding:3px 0}
-.cal b{display:block;font-size:1.85rem;font-weight:600;line-height:1.05;letter-spacing:-.03em;padding:4px 0 0}
+.cal b{display:block;font-size:1.6rem;font-weight:600;line-height:1.05;letter-spacing:-.03em;padding:4px 0 0}
 .cal span{display:block;font-size:.74rem;color:var(--muted);padding-bottom:6px}
 .day-t b{display:block;font-size:1.35rem;font-weight:500;letter-spacing:-.02em;line-height:1.15}
 .day-t span{display:block;font-size:.93rem;opacity:.85;margin-top:2px}
-.day-c{margin-left:auto;align-self:flex-start;font-size:.82rem;font-weight:500;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 11px;white-space:nowrap}
-.spk{list-style:none;margin:0;padding:6px 12px 0;counter-reset:t}
-.spk li{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:start;padding:14px 10px;border-radius:var(--r-m);transition:background-color .2s,transform .2s}
-.spk li + li{box-shadow:0 -1px 0 var(--line)}
-.spk li:hover{background:var(--dt);transform:translateX(3px)}
-.spk li:hover + li{box-shadow:none}
+.day-c{margin-left:auto;align-self:center;font-size:.82rem;font-weight:500;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.spk{list-style:none;margin:0;padding:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.spk li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:20px 10px 18px;border-radius:var(--r-m);background:linear-gradient(180deg,var(--dt),#fff 72%);box-shadow:inset 0 0 0 1px rgba(18,26,61,.07);transition:transform .2s,box-shadow .2s}
+.spk li:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(18,26,61,.07),0 16px 30px -20px rgba(18,26,61,.5)}
 .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:.98rem;letter-spacing:.02em;color:var(--d1);background:var(--dt);box-shadow:inset 0 0 0 2px #fff,0 0 0 2px var(--d1)}
-.spk .who b{display:block;font-weight:500;font-size:1.05rem;line-height:1.3;letter-spacing:-.005em}
-.spk .who > span{display:block;color:var(--muted);font-size:.92rem;line-height:1.4;margin-top:2px}
+.spk .who{width:100%}
+.spk .who b{display:block;font-weight:500;font-size:1rem;line-height:1.3;letter-spacing:-.005em}
+.spk .who > span{display:block;color:var(--muted);font-size:.86rem;line-height:1.4;margin-top:2px}
 .spk .tba{font-style:italic;color:var(--soft)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.tag{--c:var(--fam-spec);display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:500;color:var(--ink);background:#fff;border-radius:999px;padding:3px 10px 3px 8px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 35%,transparent)}
-.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.tag{--c:var(--fam-spec);display:inline-flex;align-items:center;gap:6px;font-size:.76rem;line-height:1.3;text-align:left;font-weight:500;color:var(--ink);background:#fff;border-radius:999px;padding:3px 9px 3px 7px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 35%,transparent)}
+.tag::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--c)}
 .tag.struct{--c:var(--fam-struct)}.tag.therm{--c:var(--fam-therm)}
-.intl{font-style:normal;width:fit-content;display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:600;color:#fff;background:linear-gradient(90deg,#6A3FE0,#1F6FEB);border-radius:999px;padding:3px 10px;margin-top:9px}
-.intl svg{width:13px;height:13px}
+.intl{font-style:normal;width:fit-content;display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:600;color:#fff;background:linear-gradient(90deg,#6A3FE0,#1F6FEB);border-radius:999px;padding:3px 10px;margin:10px auto 0}
+.intl svg{flex:none;width:13px;height:13px}
+.spk .intl{border-radius:12px;text-align:left;line-height:1.3}
 .spk-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:22px;position:relative}
 .spk-foot p{margin:0;color:var(--muted);font-size:.95rem;max-width:62ch}
 .spk-key{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.88rem;color:var(--muted)}
 .spk-key span{display:inline-flex;align-items:center;gap:7px}
 .spk-key i{width:9px;height:9px;border-radius:50%}
-@media (max-width:1080px){.days{grid-template-columns:1fr 1fr}.day:last-child{grid-column:1/-1}.spk-stats{grid-template-columns:1fr 1fr}}
-@media (max-width:680px){.days{grid-template-columns:1fr}.day:last-child{grid-column:auto}#speakers > .wrap::before{display:none}}
-@media (max-width:380px){.spk li{grid-template-columns:1fr}.av{display:none}}
+@media (max-width:1080px){.spk-stats{grid-template-columns:1fr 1fr}}
+@media (max-width:680px){#speakers > .wrap::before{display:none}}
 
 
 /* ===== Section refresh: shared motifs ===== */
@@ -738,12 +737,12 @@ p{margin:0 0 1em}
 @media (max-width:560px){.tech-grid{grid-template-columns:1fr}}
 
 /* Speaker photos */
-.spk li{grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center}
-.spk .spp,.spk .av{width:76px;height:76px;border-radius:50%;padding:3px;object-fit:cover;background:linear-gradient(140deg,var(--d1),var(--d2));box-shadow:0 10px 22px -12px rgba(18,26,61,.55)}
+.spk .spp,.spk .av{flex:none;width:96px;height:96px;border-radius:50%;padding:3px;object-fit:cover;background:linear-gradient(140deg,var(--d1),var(--d2));box-shadow:0 10px 22px -12px rgba(18,26,61,.55)}
 .spk .av{padding:0;font-size:1.3rem;box-shadow:inset 0 0 0 3px #fff,0 0 0 3px var(--d1),0 10px 22px -12px rgba(18,26,61,.55);background:var(--dt)}
 .spk li:hover .spp{transform:scale(1.04)}
 .spk .spp{transition:transform .25s}
-@media (max-width:380px){.spk li{grid-template-columns:64px minmax(0,1fr)}.spk .spp,.spk .av{width:64px;height:64px;display:grid}}
+/* Phones: one speaker per line, photo beside the text */
+@media (max-width:560px){.day-h{padding:12px 16px;gap:12px}.spk{grid-template-columns:1fr;gap:8px;padding:12px}.spk li{flex-direction:row;align-items:center;text-align:left;gap:14px;padding:12px}.spk li:hover{transform:none}.spk .spp,.spk .av{width:64px;height:64px}.tags{justify-content:flex-start}.intl{margin:10px 0 0}}
 .photo .frame img{object-position:50% 50%!important}
 
 /* ===== Hero: full-screen photo slideshow (after FPT-2026) ===== */
@@ -1096,7 +1095,7 @@ p{margin:0 0 1em}
           <li><img class="spp" src="img/bc84c36250.webp" alt="Prof. Gokarneswar Sahoo" width="76" height="76" loading="lazy"><div class="who"><b>Prof. Gokarneswar Sahoo</b><span>NIT Rourkela</span><div class="tags"><span class="tag ">NMR</span><span class="tag ">Mass spectrometry</span></div></div></li>
           <li><img class="spp" src="img/105ba1e311.webp" alt="Prof. Harekrushna Sahoo" width="76" height="76" loading="lazy"><div class="who"><b>Prof. Harekrushna Sahoo</b><span>NIT Rourkela</span><div class="tags"><span class="tag ">Fluorescence</span></div></div></li>
           <li><img class="spp" src="img/147114eacc.webp" alt="Dr. Bigyan Ranjan Jali" width="76" height="76" loading="lazy"><div class="who"><b>Dr. Bigyan Ranjan Jali</b><span>VSSUT, Burla</span></div></li>
-          <li><img class="spp" src="img/791b5dc60c.webp" alt="Prof. Achyut Kumar Panda" width="76" height="76" loading="lazy"><div class="who"><b>Prof. Achyut Kumar Panda</b><span>VSSUT, Burla</span><div class="tags"><span class="tag ">Applications of GC-MS</span><span class="tag therm">DTA</span></div></div></li>
+          <li><img class="spp" src="img/791b5dc60c.webp" alt="Prof. Achyut Kumar Panda" width="76" height="76" loading="lazy"><div class="who"><b>Prof. Achyut Kumar Panda</b><span>VSSUT, Burla</span><div class="tags"><span class="tag ">Applications of GC&#8209;MS</span><span class="tag therm">DTA</span></div></div></li>
           <li><img class="spp" src="img/a3eea41a54.webp" alt="Dr. Kshirodra Patra" width="76" height="76" loading="lazy"><div class="who"><b>Dr. Kshirodra Patra</b><span>Ph.D., CSIR–NCL, Pune</span></div></li>
           <li><img class="spp" src="img/4a9bf7a599.webp" alt="Dr. Smruti Ranjan Rout" width="76" height="76" loading="lazy"><div class="who"><b>Dr. Smruti Ranjan Rout</b><span>Aeronautics College, Sunabeda-2</span><span>Ph.D., NIT Rourkela</span></div></li>
           <li><img class="spp" src="img/0468fef9c7.webp" alt="Dr. Dillip Sahu" width="76" height="76" loading="lazy"><div class="who"><b>Dr. Dillip Sahu</b><span>Shreeram College, Rampur, Sonepur</span><span>Ph.D., IIT Guwahati</span></div></li>
