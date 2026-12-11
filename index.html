@@ -221,7 +221,7 @@ p{margin:0 0 1em}
 .deadline{margin:0;font-size:.98rem;color:var(--muted)}
 .deadline strong{color:var(--ink);font-weight:600}
 .inst-screen{background:#fff;border-radius:calc(var(--r-xl) - 10px);padding:18px 10px 6px;overflow:hidden}
-.trace{width:100%;height:auto;display:block}
+.trace{width:100%;height:auto;display:block;aspect-ratio:1200/280}
 .trace .axis{stroke:#C9CFDD;stroke-width:1}
 .trace .tick{stroke:#B7BED0;stroke-width:1}
 .trace .gridl{stroke:#EEF1F6;stroke-width:1}
@@ -1028,6 +1028,14 @@ p{margin:0 0 1em}
   .cfp .btn-ink[href^="mailto"]{display:flex;width:100%;justify-content:center}
 }
 @media (max-width:400px){.sheet-wrap{padding:22px 10px}.sheet{padding:24px 16px}.sheet .note{font-size:.74rem;padding:5px 10px}}
+/* Techniques band on phones: taller trace with fixed-width strokes */
+@media (max-width:560px){
+  .trace{aspect-ratio:1200/500}
+  .trace .line{vector-effect:non-scaling-stroke;stroke-width:2.2px}
+  .trace .axis,.trace .gridl,.trace .tick,.trace .scan{vector-effect:non-scaling-stroke}
+  .trace .probe,.trace .probe-halo{display:none}
+  .inst-screen{padding:12px 8px 8px}
+}
 /* short laptop screens: keep the hero, strip included, within one screen */
 @media (min-width:641px) and (max-height:760px){
   .hero-show .hero-center{padding-top:84px;padding-bottom:112px}
@@ -1159,7 +1167,7 @@ p{margin:0 0 1em}
         <a href="#themes">See all thematic areas</a>
       </div>
       <div class="inst-screen">
-        <svg class="trace" id="trace" viewBox="0 0 1200 280" role="img" aria-label="A stylised instrument trace with peaks labelled UV-Vis, Fluorescence, FTIR, NMR, Mass spec, Chromatography, XRD and TGA / DSC: the techniques covered at AATA-2026">
+        <svg class="trace" id="trace" viewBox="0 0 1200 280" preserveAspectRatio="none" role="img" aria-label="A stylised instrument trace with peaks labelled UV-Vis, Fluorescence, FTIR, NMR, Mass spec, Chromatography, XRD and TGA / DSC: the techniques covered at AATA-2026">
       <defs>
         <linearGradient id="spec" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6A3FE0"/><stop offset=".16" stop-color="#1F6FEB"/><stop offset=".32" stop-color="#0EA5B7"/><stop offset=".48" stop-color="#22A447"/><stop offset=".64" stop-color="#E0A100"/><stop offset=".8" stop-color="#EA7A12"/><stop offset="1" stop-color="#D93A31"/></linearGradient>
         <linearGradient id="specFill" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6A3FE0" stop-opacity=".10"/><stop offset=".33" stop-color="#0EA5B7" stop-opacity=".10"/><stop offset=".66" stop-color="#E0A100" stop-opacity=".10"/><stop offset="1" stop-color="#D93A31" stop-opacity=".10"/></linearGradient>
