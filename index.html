@@ -405,8 +405,11 @@ p{margin:0 0 1em}
 .stay{margin-top:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start;background:#fff;border-radius:var(--r-l);padding:28px 30px}
 .stay > svg{width:48px;height:48px;padding:12px;border-radius:50%;background:var(--panel);color:var(--ink)}
 .stay h3{margin-bottom:8px}
-.stay p{margin:0 0 .5em;color:var(--muted);max-width:80ch}
-.stay p:last-child{margin:0}
+.stay-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px}
+.stay p{margin:0;color:var(--muted)}
+.stay p b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+.stay p.stay-send{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+@media (max-width:760px){.stay-cols{grid-template-columns:1fr}}
 @media (max-width:900px){.reg{grid-template-columns:1fr}}
 @media (max-width:520px){.fee{padding:20px}.incl{padding:18px 20px}.bank{padding:24px}.stay{grid-template-columns:1fr;padding:22px}}
 
@@ -1070,7 +1073,7 @@ p{margin:0 0 1em}
       <p class="lede">Registration and accommodation requests share one deadline. Hostel places for research scholars are limited.</p>
     </div>
     <ol class="timeline">
-      <li><div class="ms-h"><div class="cal" aria-hidden="true"><i>DEC</i><b>15</b><span>Tue</span></div><div><b>Last date for registration</b><span>15 December 2026</span></div></div><div class="ms-b"><p>Pay the fee by bank transfer.</p><span class="status" data-until="2026-12-15T23:59:59+05:30">Open</span></div></li>
+      <li><div class="ms-h"><div class="cal" aria-hidden="true"><i>DEC</i><b>15</b><span>Tue</span></div><div><b>Last date for registration</b><span>15 December 2026</span></div></div><div class="ms-b"><p>Pay the fee by bank transfer or UPI.</p><span class="status" data-until="2026-12-15T23:59:59+05:30">Open</span></div></li>
       <li><div class="ms-h"><div class="cal" aria-hidden="true"><i>DEC</i><b>15</b><span>Tue</span></div><div><b>Last date to request accommodation</b><span>15 December 2026</span></div></div><div class="ms-b"><p>Email your request to the organisers.</p><span class="status" data-until="2026-12-15T23:59:59+05:30">Open</span></div></li>
       <li class="ev"><div class="ms-h"><div class="cal" aria-hidden="true"><i>DEC</i><b>21–24</b><span>Mon–Thu</span></div><div><b>Seminar cum workshop</b><span>21 to 24 December 2026</span></div></div><div class="ms-b"><p>At the Department of Chemistry, Panchayat College, Baragada.</p><span class="live">Four days</span></div></li>
     </ol>
@@ -1188,8 +1191,11 @@ p{margin:0 0 1em}
       <svg aria-hidden="true"><use href="#i-bed"/></svg>
       <div>
         <h3>Accommodation</h3>
-        <p>Research scholars from outside the college can stay free in the college hostels. Places are limited, so request one in advance.</p>
-        <p>Faculty and delegates from research organisations and industry can be accommodated for a charge, in the order requests arrive. Send all accommodation requests by 15 December 2026 to <a href="mailto:aatapcb2026@gmail.com?subject=AATA-2026%20accommodation%20request">aatapcb2026@gmail.com</a>.</p>
+        <div class="stay-cols">
+          <p><b>Research scholars</b>Free stay in the college hostels for scholars from outside the college. Places are limited, so request one in advance.</p>
+          <p><b>Faculty &amp; delegates</b>Faculty and delegates from research organisations and industry can be accommodated for a charge, in the order requests arrive.</p>
+        </div>
+        <p class="stay-send">Send all accommodation requests by 15 December 2026 to <a href="mailto:aatapcb2026@gmail.com?subject=AATA-2026%20accommodation%20request">aatapcb2026@gmail.com</a>.</p>
       </div>
     </div>
   </div>
