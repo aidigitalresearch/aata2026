@@ -943,6 +943,18 @@ p{margin:0 0 1em}
   .spkm-view{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
   .spkm-track li[aria-hidden="true"]{display:none}
 }
+
+/* Registration: online form call to action */
+.reg-form{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:18px 32px;flex-wrap:wrap;padding:24px 30px;border-radius:var(--r-l);color:#fff;background:linear-gradient(120deg,#5B35D5,#1F6FEB 55%,#0EA5B7)}
+.reg-form h3{margin:0 0 10px;color:#fff;font-size:1.3rem;font-weight:500}
+.reg-form ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px}
+.reg-form li{display:flex;align-items:center;gap:10px;font-size:.98rem;color:rgba(255,255,255,.92)}
+.reg-form li b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);font-size:.9rem;font-weight:600}
+.rf-btn{flex:none;background:#fff;color:var(--ink);font-weight:600;box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
+.rf-btn:hover{background:#F2F4FF;color:var(--ink)}
+.rf-btn svg{width:18px;height:18px}
+@media (max-width:640px){.reg-form{padding:22px}.reg-form ol{flex-direction:column}.rf-btn{width:100%;justify-content:center}}
+@media (max-width:400px){.rf-btn{padding:.7rem .9rem;font-size:1rem;white-space:nowrap}}
 </style>
 </head>
 <body class="no-js">
@@ -1121,7 +1133,7 @@ p{margin:0 0 1em}
       <ol class="steps">
         <li><b>Write your abstract</b><p>Use the template shown here: no more than 150 words in Times New Roman 12 pt, 1.5 line spacing, justified, plus up to five keywords.</p></li>
         <li><b>Email it as a Word file</b><p>Send it to <a class="mail" href="mailto:aatapcb2026@gmail.com?subject=AATA-2026%20abstract%20submission">aatapcb2026@gmail.com</a> and say whether you would like to give a talk or show a poster.</p></li>
-        <li><b>Register by 15 December 2026</b><p>Pay the fee for your category. The amounts, bank details and UPI QR code are under <a href="#register">registration</a>.</p></li>
+        <li><b>Register by 15 December 2026</b><p>Pay the fee for your category, then fill in the <a href="https://forms.gle/rWu7H8jeNDXH9JLh9" target="_blank" rel="noopener">online registration form</a>. The amounts, bank details and UPI QR code are under <a href="#register">registration</a>.</p></li>
       </ol>
       <a class="btn btn-ink" href="mailto:aatapcb2026@gmail.com?subject=AATA-2026%20abstract%20submission"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email your abstract</a>
     </div>
@@ -1151,7 +1163,7 @@ p{margin:0 0 1em}
       <p class="lede">Registration and accommodation requests share one deadline. Hostel places for research scholars are limited.</p>
     </div>
     <ol class="timeline">
-      <li><div class="ms-h"><div class="cal" aria-hidden="true"><i>DEC</i><b>15</b><span>Tue</span></div><div><b>Last date for registration</b><span>15 December 2026</span></div></div><div class="ms-b"><p>Pay the fee by bank transfer or UPI.</p><span class="status" data-until="2026-12-15T23:59:59+05:30">Open</span></div></li>
+      <li><div class="ms-h"><div class="cal" aria-hidden="true"><i>DEC</i><b>15</b><span>Tue</span></div><div><b>Last date for registration</b><span>15 December 2026</span></div></div><div class="ms-b"><p>Pay the fee by bank transfer or UPI, then fill in the <a href="https://forms.gle/rWu7H8jeNDXH9JLh9" target="_blank" rel="noopener">registration form</a>.</p><span class="status" data-until="2026-12-15T23:59:59+05:30">Open</span></div></li>
       <li><div class="ms-h"><div class="cal" aria-hidden="true"><i>DEC</i><b>15</b><span>Tue</span></div><div><b>Last date to request accommodation</b><span>15 December 2026</span></div></div><div class="ms-b"><p>Email your request to the organisers.</p><span class="status" data-until="2026-12-15T23:59:59+05:30">Open</span></div></li>
       <li class="ev"><div class="ms-h"><div class="cal" aria-hidden="true"><i>DEC</i><b>21–24</b><span>Mon–Thu</span></div><div><b>Seminar cum workshop</b><span>21 to 24 December 2026</span></div></div><div class="ms-b"><p>At the Department of Chemistry, Panchayat College, Baragada.</p><span class="live">Four days</span></div></li>
     </ol>
@@ -1264,6 +1276,16 @@ p{margin:0 0 1em}
           <p class="upi-note">Keep the transaction ID (UTR) or a screenshot as proof of payment.</p>
         </div>
       </div>
+    </div>
+    <div class="reg-form">
+      <div class="rf-steps">
+        <h3>Register online</h3>
+        <ol>
+          <li><b>1</b><span>Pay the fee for your category by bank transfer or UPI.</span></li>
+          <li><b>2</b><span>Fill in the online registration form by 15 December 2026.</span></li>
+        </ol>
+      </div>
+      <a class="btn rf-btn" href="https://forms.gle/rWu7H8jeNDXH9JLh9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ext"/></svg>Open registration form</a>
     </div>
     <div class="stay">
       <svg aria-hidden="true"><use href="#i-bed"/></svg>
