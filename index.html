@@ -1088,6 +1088,25 @@ p{margin:0 0 1em}
 .hero-code{font-weight:800;background:linear-gradient(180deg,#E3A21A 0%,#C27E06 60%,#9C6100 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 1px rgba(255,250,240,.95)) drop-shadow(0 2px 12px rgba(255,246,230,.9));letter-spacing:.01em}
 .hero-eyebrow{color:#5A1229;filter:drop-shadow(0 0 1px rgba(255,250,240,.9)) drop-shadow(0 1px 10px rgba(255,246,230,.85))}
+/* smallest phones (320 wide, short): clear the header and keep the speaker strip on screen */
+@media (max-width:340px) and (max-height:700px){
+  .hero-show .hero-center{padding-top:80px!important}
+  .hero-eyebrow{font-size:.8rem;margin-bottom:2px}
+  .hero-show h1{font-size:1.55rem!important}
+  .hero-code{font-size:1.1rem;margin-top:2px}
+  .hero-show .hero-info{margin-top:8px;gap:5px}
+  .hero-show .hero-info li{padding:4px 10px;font-size:.78rem;border-radius:11px}
+  .hero-show .hero-info svg{width:15px;height:15px}
+  .hero-show .hero-ctas{margin-top:8px;gap:6px}
+  .hero-show .hero-ctas{flex-wrap:nowrap}
+  .hero-show .hero-ctas .btn{flex:0 1 auto;min-height:38px;font-size:.82rem;padding:.35rem .65rem}
+  .hero-show .hero-count{margin-top:8px;padding:5px 8px;gap:5px}
+}
+/* phones held sideways: clear the header, and drop the photo arrows that sit over the chips (swipe and dots still work) */
+@media (min-width:641px) and (max-height:500px){
+  .hero-show .hero-center{padding-top:98px!important}
+  .hero-arrow{display:none}
+}
 /* short laptop screens: keep the hero, strip included, within one screen */
 @media (min-width:641px) and (max-height:760px){
   .hero-show .hero-center{padding-top:84px;padding-bottom:112px}
