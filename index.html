@@ -389,6 +389,17 @@ p{margin:0 0 1em}
 .copy:hover{background:rgba(255,255,255,.2)}
 .copy svg{width:17px;height:17px}
 .copy.done{background:#22A447;color:#fff}
+/* UPI payment: its own dark card under the fees, QR on a white tile */
+.upi-card{margin-top:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center}
+.upi-qr{display:block;width:180px;height:180px;background:#fff;border-radius:16px;padding:6px;box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
+.upi-t > p{margin:0;color:#AEB6D4;font-size:.97rem;max-width:60ch}
+.upi-t > p b{color:#fff;font-weight:500}
+.upi-t dl{margin:14px 0 0;max-width:460px}
+.bank dd.nowrap{white-space:nowrap;word-break:normal}
+.upi-app{display:none;margin-top:14px;min-height:48px;align-items:center;justify-content:center;border-radius:999px;background:#fff;color:var(--ink);font-weight:600;text-decoration:none;padding:0 20px}
+.upi-t > p.upi-note{margin-top:14px;font-size:.88rem}
+@media (hover:none) and (pointer:coarse){.upi-app{display:inline-flex}}
+@media (max-width:560px){.upi-card{grid-template-columns:1fr;gap:22px}.upi-qr{margin-inline:auto}}
 .stay{margin-top:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start;background:#fff;border-radius:var(--r-l);padding:28px 30px}
 .stay > svg{width:48px;height:48px;padding:12px;border-radius:50%;background:var(--panel);color:var(--ink)}
 .stay h3{margin-bottom:8px}
@@ -1027,7 +1038,7 @@ p{margin:0 0 1em}
       <ol class="steps">
         <li><b>Write your abstract</b><p>Use the template shown here: no more than 150 words in Times New Roman 12 pt, 1.5 line spacing, justified, plus up to five keywords.</p></li>
         <li><b>Email it as a Word file</b><p>Send it to <a class="mail" href="mailto:aatapcb2026@gmail.com?subject=AATA-2026%20abstract%20submission">aatapcb2026@gmail.com</a> and say whether you would like to give a talk or show a poster.</p></li>
-        <li><b>Register by 15 December 2026</b><p>Pay the fee for your category. The amounts and bank details are under <a href="#register">registration</a>.</p></li>
+        <li><b>Register by 15 December 2026</b><p>Pay the fee for your category. The amounts, bank details and UPI QR code are under <a href="#register">registration</a>.</p></li>
       </ol>
       <a class="btn btn-ink" href="mailto:aatapcb2026@gmail.com?subject=AATA-2026%20abstract%20submission"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email your abstract</a>
     </div>
@@ -1157,6 +1168,18 @@ p{margin:0 0 1em}
           <div class="row"><div><dt>Account number</dt><dd id="acno">34934979626</dd></div><button class="copy" type="button" data-copy="34934979626" aria-label="Copy account number"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
           <div class="row"><div><dt>IFSC</dt><dd>SBIN0009290</dd></div><button class="copy" type="button" data-copy="SBIN0009290" aria-label="Copy IFSC code"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
         </dl>
+      </div>
+    </div>
+    <div class="bank upi-card">
+      <img class="upi-qr" src="img/upi-b83c6dd354.png" width="180" height="180" alt="UPI QR code for paying Chandrabhanu Sahu">
+      <div class="upi-t">
+        <h3>QR code for receiving payment</h3>
+        <p>Or pay by UPI: scan the code with PhonePe, Google Pay, Paytm, BHIM or any UPI app. Payee: <b>Chandrabhanu Sahu</b>.</p>
+        <dl>
+          <div class="row"><div><dt>UPI ID</dt><dd class="nowrap">8144152930-3@axl</dd></div><button class="copy" type="button" data-copy="8144152930-3@axl" aria-label="Copy UPI ID"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+        </dl>
+        <a class="upi-app" href="upi://pay?pa=8144152930-3@axl&amp;pn=CHANDRABHANU%20SAHU&amp;cu=INR&amp;tn=AATA-2026%20registration">Pay with a UPI app</a>
+        <p class="upi-note">After paying by bank transfer or UPI, keep the transaction ID (UTR) or a screenshot as proof of payment.</p>
       </div>
     </div>
     <div class="stay">
