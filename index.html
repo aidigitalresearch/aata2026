@@ -1036,6 +1036,30 @@ p{margin:0 0 1em}
   .trace .probe,.trace .probe-halo{display:none}
   .inst-screen{padding:12px 8px 8px}
 }
+/* Event leaflet card (About) */
+.about-side{display:flex;flex-direction:column;gap:22px;min-width:0}
+.leaflet{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 16px;padding:14px;border-radius:22px;background:#fff;box-shadow:0 24px 50px -34px rgba(18,26,61,.45),0 0 0 1px rgba(18,26,61,.08)}
+.lf-pages{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;border-radius:14px;background:#F6F1E8}
+.lf-pages img{width:100%;height:auto;border-radius:4px;box-shadow:0 8px 18px -10px rgba(18,26,61,.5),0 0 0 1px rgba(18,26,61,.08);transition:transform .25s}
+.lf-pages:hover img:first-child{transform:rotate(-1.2deg) translateY(-2px)}
+.lf-pages:hover img:last-child{transform:rotate(1.2deg) translateY(-2px)}
+.lf-info b{display:block;font-weight:600}
+.lf-info span{display:block;font-size:.88rem;color:var(--muted);line-height:1.4}
+.lf-acts{display:flex;gap:8px}
+.lf-acts .btn{min-height:42px;padding:.5rem 1rem;font-size:.92rem}
+.lf-acts .btn svg{width:17px;height:17px}
+@media (max-width:860px){.about-side{max-width:520px}}
+@media (min-width:861px) and (max-width:1240px){.leaflet{grid-template-columns:1fr}}
+@media (max-width:480px){.leaflet{grid-template-columns:1fr}.lf-pages{padding:8px;gap:8px}.lf-acts .btn{flex:1;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.lf-pages img{transition:none}}
+/* At a glance on phones: icon beside the text */
+@media (max-width:560px){
+  .glance-row{gap:10px}
+  .glance-row li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:start;padding:16px 16px 16px 14px;background:linear-gradient(100deg,var(--t),#fff 70%)}
+  .glance-row svg{grid-row:1/4;margin:0}
+  .glance-row span,.glance-row b,.glance-row em{grid-column:2}
+  .glance-row em{margin-top:3px}
+}
 /* short laptop screens: keep the hero, strip included, within one screen */
 @media (min-width:641px) and (max-height:760px){
   .hero-show .hero-center{padding-top:84px;padding-bottom:112px}
@@ -1082,7 +1106,7 @@ p{margin:0 0 1em}
     <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></symbol>
     <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5L4.5 19A2 2 0 0 0 6.2 22h11.6a2 2 0 0 0 1.7-3L14 9.5V2"/><path d="M8.5 2h7M7 16h10"/></symbol>
     <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/></symbol>
-    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></symbol><symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
     <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
@@ -1145,7 +1169,7 @@ p{margin:0 0 1em}
         <div><b data-u="m">--</b><span>min</span></div>
         <div><b data-u="s">--</b><span>sec</span></div>
       </div>
-      <p class="deadline sr" id="deadline">Registration closes on 16 December 2026. Accommodation requests close on 15 December 2026.</p>
+      <p class="deadline sr" id="deadline">Registration and accommodation requests close on 16 December 2026.</p>
     </div>
   </div>
   <p class="slide-cap" aria-live="polite"><svg aria-hidden="true"><use href="#i-pin"/></svg><span class="cap-k">Explore Baragada</span><span id="slideCap">Panchayat College, Baragada</span></p>
@@ -1218,10 +1242,26 @@ p{margin:0 0 1em}
       </ul>
       <div class="spons"><span class="spons-lab">Sponsored by</span><div class="spons-row"><div class="spons-card"><img src="img/odisha-emblem.webp" alt="Emblem of the Government of Odisha" width="212" height="238" loading="lazy"><div><strong>Science &amp; Technology Department</strong><small>Government of Odisha</small></div></div><div class="spons-card"><img src="img/odisha-emblem.webp" alt="Emblem of the Government of Odisha" width="212" height="238" loading="lazy"><div><strong>Odisha State Higher Education Council</strong><small>Government of Odisha</small></div></div></div></div>
     </div>
+    <div class="about-side">
     <figure class="photo">
       <div class="frame"><img src="img/bcda6ddcbd.webp" alt="Main building of Panchayat College, Baragada, with the Odia signboard, the college emblem and a red and black Sambalpuri-style border at the entrance" width="580" height="578" loading="lazy"><div class="estd"><i aria-hidden="true"></i><div><b>1960</b><span>Panchayat College<br>established</span></div></div></div>
       <figcaption>The main building of Panchayat College, Baragada. Its motto: <i>"Enter here to learn and go forth to serve"</i>.</figcaption>
     </figure>
+    <div class="leaflet">
+      <a class="lf-pages" href="docs/AATA-2026-leaflet.pdf" target="_blank" rel="noopener" aria-label="Open the AATA-2026 leaflet (PDF)">
+        <img src="img/leaflet-p1.webp" alt="" width="960" height="679" loading="lazy">
+        <img src="img/leaflet-p2.webp" alt="" width="960" height="679" loading="lazy">
+      </a>
+      <div class="lf-info">
+        <b>Event leaflet</b>
+        <span>Committees, themes, dates, fees and contacts. PDF, 2 pages, 280 KB.</span>
+      </div>
+      <div class="lf-acts">
+        <a class="btn btn-ink" href="docs/AATA-2026-leaflet.pdf" download="AATA-2026-leaflet.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+        <a class="btn btn-line" href="docs/AATA-2026-leaflet.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ext"/></svg>View</a>
+      </div>
+    </div>
+    </div>
   </div>
   </div>
 </section>
@@ -1274,11 +1314,11 @@ p{margin:0 0 1em}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="kicker">Important dates</span><h2 id="dates-h">Deadlines and seminar dates</h2></div>
-      <p class="lede">Accommodation requests close on 15 December and registration on 16 December. Hostel places for research scholars are limited.</p>
+      <p class="lede">Registration and accommodation requests share one deadline. Hostel places for research scholars are limited.</p>
     </div>
     <ol class="timeline">
-      <li><div class="ms-h"><div class="cal" aria-hidden="true"><i>DEC</i><b>15</b><span>Tue</span></div><div><b>Last date to request accommodation</b><span>15 December 2026</span></div></div><div class="ms-b"><p>Email your request to the organisers.</p><span class="status" data-until="2026-12-15T23:59:59+05:30">Open</span></div></li>
       <li><div class="ms-h"><div class="cal" aria-hidden="true"><i>DEC</i><b>16</b><span>Wed</span></div><div><b>Last date for registration</b><span>16 December 2026</span></div></div><div class="ms-b"><p>Pay the fee by bank transfer or UPI, then fill in the <a href="https://forms.gle/rWu7H8jeNDXH9JLh9" target="_blank" rel="noopener">registration form</a>.</p><span class="status" data-until="2026-12-16T23:59:59+05:30">Open</span></div></li>
+      <li><div class="ms-h"><div class="cal" aria-hidden="true"><i>DEC</i><b>16</b><span>Wed</span></div><div><b>Last date to request accommodation</b><span>16 December 2026</span></div></div><div class="ms-b"><p>Email your request to the organisers.</p><span class="status" data-until="2026-12-16T23:59:59+05:30">Open</span></div></li>
       <li class="ev"><div class="ms-h"><div class="cal" aria-hidden="true"><i>DEC</i><b>21–24</b><span>Mon–Thu</span></div><div><b>Seminar cum workshop</b><span>21 to 24 December 2026</span></div></div><div class="ms-b"><p>At the Department of Chemistry, Panchayat College, Baragada.</p><span class="live">Four days</span></div></li>
     </ol>
   </div>
@@ -1409,7 +1449,7 @@ p{margin:0 0 1em}
           <p><b>Research scholars</b>Free stay in the college hostels for scholars from outside the college. Places are limited, so request one in advance.</p>
           <p><b>Faculty &amp; delegates</b>Faculty and delegates from research organisations and industry can be accommodated for a charge, in the order requests arrive.</p>
         </div>
-        <p class="stay-send">Send all accommodation requests by 15 December 2026 to <a href="mailto:aatapcb2026@gmail.com?subject=AATA-2026%20accommodation%20request">aatapcb2026@gmail.com</a>.</p>
+        <p class="stay-send">Send all accommodation requests by 16 December 2026 to <a href="mailto:aatapcb2026@gmail.com?subject=AATA-2026%20accommodation%20request">aatapcb2026@gmail.com</a>.</p>
       </div>
     </div>
   </div>
@@ -1588,7 +1628,7 @@ p{margin:0 0 1em}
         <p>P.G. Department of Chemistry, Panchayat College, Baragada</p>
       </div>
       <nav aria-label="Footer">
-        <a href="#themes">Themes</a><a href="#papers">Call for papers</a><a href="#speakers">Speakers</a><a href="#register">Registration</a><a href="#committees">Committees</a><a href="#contact">Contact</a>
+        <a href="#themes">Themes</a><a href="#papers">Call for papers</a><a href="#speakers">Speakers</a><a href="#register">Registration</a><a href="#committees">Committees</a><a href="#contact">Contact</a><a href="docs/AATA-2026-leaflet.pdf" target="_blank" rel="noopener">Leaflet (PDF)</a>
       </nav>
     </div>
     <div class="foot-spons"><span>Sponsored by</span><div class="spons-card"><img src="img/odisha-emblem.webp" alt="Emblem of the Government of Odisha" width="212" height="238" loading="lazy"><div><strong>Science &amp; Technology Department</strong><small>Government of Odisha</small></div></div><div class="spons-card"><img src="img/odisha-emblem.webp" alt="Emblem of the Government of Odisha" width="212" height="238" loading="lazy"><div><strong>Odisha State Higher Education Council</strong><small>Government of Odisha</small></div></div></div>
