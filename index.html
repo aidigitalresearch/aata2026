@@ -985,6 +985,20 @@ p{margin:0 0 1em}
   .ms-h > div:last-child span{white-space:normal}
   .ms-b{padding:16px 16px 18px}
 }
+/* Sponsor logos */
+.hero-info .hi-emb{flex:none;width:auto;height:28px}
+@media (max-width:640px){.hero-info .hi-emb{height:22px}}
+.spons{margin-top:28px}
+.spons-lab{display:block;font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.spons-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.spons-card{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:18px;background:#fff;box-shadow:0 14px 30px -22px rgba(18,26,61,.4),0 0 0 1px rgba(18,26,61,.08)}
+.spons-card img,.foot .spons-card img{flex:none;width:auto;height:58px}
+.spons-card strong{display:block;font-weight:600;line-height:1.25;color:var(--ink)}
+.spons-card small{display:block;font-size:.85rem;color:var(--muted);margin-top:2px}
+.foot-spons{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:12px 14px}
+.foot-spons .spons-card{box-shadow:none}
+@media (max-width:860px){.foot-spons{grid-template-columns:1fr 1fr}.foot-spons > span{grid-column:1/-1}}
+@media (max-width:560px){.spons-row,.foot-spons{grid-template-columns:1fr}.spons-card img,.foot .spons-card img{height:50px}}
 /* short laptop screens: keep the hero, strip included, within one screen */
 @media (min-width:641px) and (max-height:760px){
   .hero-show .hero-center{padding-top:84px;padding-bottom:112px}
@@ -1080,7 +1094,7 @@ p{margin:0 0 1em}
     <ul class="hero-info">
       <li class="hi-1"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span>21 to 24 December 2026</span></li>
       <li class="hi-2"><svg aria-hidden="true"><use href="#i-pin"/></svg><span><span class="hx">P.G. Department of Chemistry, </span>Panchayat College, Baragada, Odisha</span></li>
-      <li class="hi-3"><svg aria-hidden="true"><use href="#i-flag"/></svg><span>Sponsored by DST, Odisha &amp; OSHEC, Odisha</span></li>
+      <li class="hi-3"><img class="hi-emb" src="img/odisha-emblem.webp" alt="" width="212" height="238"><span>Sponsored by DST, Odisha &amp; OSHEC, Odisha</span></li>
     </ul>
     <div class="hero-ctas">
       <a class="btn btn-ink" href="#register" data-reg-cta><svg aria-hidden="true"><use href="#i-ticket"/></svg><span>Register by 15 Dec<span class="hx2">ember</span></span></a>
@@ -1165,6 +1179,7 @@ p{margin:0 0 1em}
         <li class="c4"><b>6</b><span>instruments, hands-on</span></li>
         <li class="c6"><b>17</b><span>invited speakers</span></li>
       </ul>
+      <div class="spons"><span class="spons-lab">Sponsored by</span><div class="spons-row"><div class="spons-card"><img src="img/odisha-emblem.webp" alt="Emblem of the Government of Odisha" width="212" height="238" loading="lazy"><div><strong>Science &amp; Technology Department</strong><small>Government of Odisha</small></div></div><div class="spons-card"><img src="img/odisha-emblem.webp" alt="Emblem of the Government of Odisha" width="212" height="238" loading="lazy"><div><strong>Odisha State Higher Education Council</strong><small>Government of Odisha</small></div></div></div></div>
     </div>
     <figure class="photo">
       <div class="frame"><img src="img/bcda6ddcbd.webp" alt="Main building of Panchayat College, Baragada, with the Odia signboard, the college emblem and a red and black Sambalpuri-style border at the entrance" width="580" height="578" loading="lazy"><div class="estd"><i aria-hidden="true"></i><div><b>1960</b><span>Panchayat College<br>established</span></div></div></div>
@@ -1539,7 +1554,7 @@ p{margin:0 0 1em}
         <a href="#themes">Themes</a><a href="#papers">Call for papers</a><a href="#speakers">Speakers</a><a href="#register">Registration</a><a href="#committees">Committees</a><a href="#contact">Contact</a>
       </nav>
     </div>
-    <div class="foot-spons"><span>Sponsored by</span><b>Department of Science &amp; Technology (DST), Odisha</b><b>Odisha State Higher Education Council (OSHEC), Odisha</b></div>
+    <div class="foot-spons"><span>Sponsored by</span><div class="spons-card"><img src="img/odisha-emblem.webp" alt="Emblem of the Government of Odisha" width="212" height="238" loading="lazy"><div><strong>Science &amp; Technology Department</strong><small>Government of Odisha</small></div></div><div class="spons-card"><img src="img/odisha-emblem.webp" alt="Emblem of the Government of Odisha" width="212" height="238" loading="lazy"><div><strong>Odisha State Higher Education Council</strong><small>Government of Odisha</small></div></div></div>
     <div class="foot-bottom">
       <span>AATA-2026: National Seminar cum Workshop on Advanced Analytical Techniques and Applications, 21 to 24 December 2026</span>
       <span>Panchayat College is an affiliated college of Sambalpur University</span>
