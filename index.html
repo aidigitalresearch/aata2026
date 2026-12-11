@@ -498,17 +498,20 @@ p{margin:0 0 1em}
 .day-t b{display:block;font-size:1.35rem;font-weight:500;letter-spacing:-.02em;line-height:1.15}
 .day-t span{display:block;font-size:.93rem;opacity:.85;margin-top:2px}
 .day-c{margin-left:auto;align-self:center;font-size:.82rem;font-weight:500;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 11px;white-space:nowrap}
-.spk{list-style:none;margin:0;padding:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.spk > li{flex:0 0 164px}
-.spk li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:20px 8px 18px;border-radius:var(--r-m);background:linear-gradient(180deg,var(--dt),#fff 72%);box-shadow:inset 0 0 0 1px rgba(18,26,61,.07);transition:transform .2s,box-shadow .2s}
+/* at most four cards per row; six speakers make two rows of three */
+.spk{--card:270px;--ph:156px;list-style:none;margin:0 auto;padding:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:calc(4 * var(--card) + 3 * 16px + 44px)}
+.spk > li{flex:0 0 var(--card)}
+.spk:has(> li:nth-child(6):last-child){max-width:calc(3 * var(--card) + 2 * 16px + 44px)}
+@media (max-width:1100px){.spk{--card:196px;--ph:124px}.spk > li{padding:22px 12px 20px}}
+.spk li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:26px 18px 24px;border-radius:var(--r-m);background:linear-gradient(180deg,var(--dt),#fff 72%);box-shadow:inset 0 0 0 1px rgba(18,26,61,.07);transition:transform .2s,box-shadow .2s}
 .spk li:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(18,26,61,.07),0 16px 30px -20px rgba(18,26,61,.5)}
 .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:.98rem;letter-spacing:.02em;color:var(--d1);background:var(--dt);box-shadow:inset 0 0 0 2px #fff,0 0 0 2px var(--d1)}
 .spk .who{width:100%}
-.spk .who b{display:block;font-weight:500;font-size:1rem;line-height:1.3;letter-spacing:-.005em}
-.spk .who > span{display:block;color:var(--muted);font-size:.86rem;line-height:1.4;margin-top:2px}
+.spk .who b{display:block;font-weight:500;font-size:1.12rem;line-height:1.3;letter-spacing:-.005em}
+.spk .who > span{display:block;color:var(--muted);font-size:.93rem;line-height:1.4;margin-top:2px}
 .spk .tba{font-style:italic;color:var(--soft)}
 .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
-.tag{--c:var(--fam-spec);display:inline-flex;align-items:center;gap:6px;font-size:.76rem;line-height:1.3;text-align:left;font-weight:500;color:var(--ink);background:#fff;border-radius:999px;padding:3px 9px 3px 7px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 35%,transparent)}
+.tag{--c:var(--fam-spec);display:inline-flex;align-items:center;gap:6px;font-size:.8rem;line-height:1.3;text-align:left;font-weight:500;color:var(--ink);background:#fff;border-radius:999px;padding:3px 9px 3px 7px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 35%,transparent)}
 .tag::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--c)}
 .tag.struct{--c:var(--fam-struct)}.tag.therm{--c:var(--fam-therm)}
 .intl{font-style:normal;width:fit-content;display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:600;color:#fff;background:linear-gradient(90deg,#6A3FE0,#1F6FEB);border-radius:999px;padding:3px 10px;margin:10px auto 0}
@@ -738,7 +741,7 @@ p{margin:0 0 1em}
 @media (max-width:560px){.tech-grid{grid-template-columns:1fr}}
 
 /* Speaker photos */
-.spk .spp,.spk .av{flex:none;width:128px;height:128px;border-radius:50%;padding:3px;object-fit:cover;background:linear-gradient(140deg,var(--d1),var(--d2));box-shadow:0 10px 22px -12px rgba(18,26,61,.55)}
+.spk .spp,.spk .av{flex:none;width:var(--ph);height:var(--ph);border-radius:50%;padding:3px;object-fit:cover;background:linear-gradient(140deg,var(--d1),var(--d2));box-shadow:0 10px 22px -12px rgba(18,26,61,.55)}
 .spk .av{padding:0;font-size:1.3rem;box-shadow:inset 0 0 0 3px #fff,0 0 0 3px var(--d1),0 10px 22px -12px rgba(18,26,61,.55);background:var(--dt)}
 .spk li:hover .spp{transform:scale(1.04)}
 .spk .spp{transition:transform .25s}
