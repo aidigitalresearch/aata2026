@@ -999,6 +999,16 @@ p{margin:0 0 1em}
 .foot-spons .spons-card{box-shadow:none}
 @media (max-width:860px){.foot-spons{grid-template-columns:1fr 1fr}.foot-spons > span{grid-column:1/-1}}
 @media (max-width:560px){.spons-row,.foot-spons{grid-template-columns:1fr}.spons-card img,.foot .spons-card img{height:50px}}
+/* About on phones: smaller lead, corner badge, caption aligned with text */
+@media (max-width:640px){
+  .about-text p:first-of-type{font-size:1.18rem;line-height:1.45}
+  .about-text p{font-size:1rem}
+  .estd{left:12px;bottom:12px;padding:7px 12px 7px 9px;gap:9px;border-radius:14px}
+  .estd b{font-size:1.25rem}
+  .estd span{font-size:.72rem}
+  .estd i{height:28px;width:8px}
+  .photo figcaption{padding:0;font-size:.9rem}
+}
 /* short laptop screens: keep the hero, strip included, within one screen */
 @media (min-width:641px) and (max-height:760px){
   .hero-show .hero-center{padding-top:84px;padding-bottom:112px}
@@ -1176,7 +1186,7 @@ p{margin:0 0 1em}
       <ul class="about-stats">
         <li class="c1"><b>4</b><span>days of lectures and labs</span></li>
         <li class="c3"><b>13</b><span>techniques covered</span></li>
-        <li class="c4"><b>6</b><span>instruments, hands-on</span></li>
+        <li class="c4"><b>6</b><span>instruments, hands-&#8288;on</span></li>
         <li class="c6"><b>17</b><span>invited speakers</span></li>
       </ul>
       <div class="spons"><span class="spons-lab">Sponsored by</span><div class="spons-row"><div class="spons-card"><img src="img/odisha-emblem.webp" alt="Emblem of the Government of Odisha" width="212" height="238" loading="lazy"><div><strong>Science &amp; Technology Department</strong><small>Government of Odisha</small></div></div><div class="spons-card"><img src="img/odisha-emblem.webp" alt="Emblem of the Government of Odisha" width="212" height="238" loading="lazy"><div><strong>Odisha State Higher Education Council</strong><small>Government of Odisha</small></div></div></div></div>
