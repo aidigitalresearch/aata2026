@@ -971,6 +971,20 @@ p{margin:0 0 1em}
   .hero-show .count div{padding:3px 8px}
   .hero-show .count b{font-size:1.15rem}
 }
+/* Dates: tablets get one card per row (header beside body); small phones get tighter headers */
+@media (min-width:761px) and (max-width:1000px){
+  .timeline{grid-template-columns:1fr}
+  .timeline::before{display:none}
+  .timeline li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .timeline .ms-b{align-content:center}
+}
+@media (max-width:360px){
+  .ms-h{padding:16px;gap:12px}
+  .ms-h .cal{min-width:58px}
+  .ms-h > div:last-child b{font-size:1.12rem}
+  .ms-h > div:last-child span{white-space:normal}
+  .ms-b{padding:16px 16px 18px}
+}
 /* short laptop screens: keep the hero, strip included, within one screen */
 @media (min-width:641px) and (max-height:760px){
   .hero-show .hero-center{padding-top:84px;padding-bottom:112px}
