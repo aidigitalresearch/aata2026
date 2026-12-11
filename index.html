@@ -366,7 +366,8 @@ p{margin:0 0 1em}
 @media (max-width:760px){.timeline{grid-template-columns:1fr}}
 
 /* Registration */
-.reg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:12px;align-items:stretch}
+.reg{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,.78fr);gap:12px;align-items:stretch}
+@media (max-width:1340px){.reg{grid-template-columns:1fr 1fr}.reg > .fees{grid-column:1/-1}}
 .fees{background:#fff;border-radius:var(--r-l);overflow:hidden;display:flex;flex-direction:column}
 .fee{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:26px 30px;border-top:1px solid var(--line)}
 .fee:first-child{border-top:0}
@@ -390,16 +391,17 @@ p{margin:0 0 1em}
 .copy svg{width:17px;height:17px}
 .copy.done{background:#22A447;color:#fff}
 /* UPI payment: its own dark card under the fees, QR on a white tile */
-.upi-card{margin-top:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center}
-.upi-qr{display:block;width:180px;height:180px;background:#fff;border-radius:16px;padding:6px;box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
-.upi-t > p{margin:0;color:#AEB6D4;font-size:.97rem;max-width:60ch}
+.upi-card{display:flex;flex-direction:column;gap:16px;padding:26px}
+.upi-card h3{font-size:1.18rem;margin-bottom:4px}
+.upi-qr{display:block;width:172px;height:172px;margin-inline:auto;background:#fff;border-radius:16px;padding:6px;box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
+.upi-t > p{margin:0;color:#AEB6D4;font-size:.93rem;max-width:60ch}
 .upi-t > p b{color:#fff;font-weight:500}
-.upi-t dl{margin:14px 0 0;max-width:460px}
+.upi-t dl{margin:10px 0 0}
 .bank dd.nowrap{white-space:nowrap;word-break:normal}
 .upi-app{display:none;margin-top:14px;min-height:48px;align-items:center;justify-content:center;border-radius:999px;background:#fff;color:var(--ink);font-weight:600;text-decoration:none;padding:0 20px}
-.upi-t > p.upi-note{margin-top:14px;font-size:.88rem}
+.upi-t > p.upi-note{margin-top:10px;font-size:.85rem}
 @media (hover:none) and (pointer:coarse){.upi-app{display:inline-flex}}
-@media (max-width:560px){.upi-card{grid-template-columns:1fr;gap:22px}.upi-qr{margin-inline:auto}}
+
 .stay{margin-top:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start;background:#fff;border-radius:var(--r-l);padding:28px 30px}
 .stay > svg{width:48px;height:48px;padding:12px;border-radius:50%;background:var(--panel);color:var(--ink)}
 .stay h3{margin-bottom:8px}
@@ -1169,17 +1171,17 @@ p{margin:0 0 1em}
           <div class="row"><div><dt>IFSC</dt><dd>SBIN0009290</dd></div><button class="copy" type="button" data-copy="SBIN0009290" aria-label="Copy IFSC code"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
         </dl>
       </div>
-    </div>
-    <div class="bank upi-card">
-      <img class="upi-qr" src="img/upi-b83c6dd354.png" width="180" height="180" alt="UPI QR code for paying Chandrabhanu Sahu">
-      <div class="upi-t">
-        <h3>QR code for receiving payment</h3>
-        <p>Or pay by UPI: scan the code with PhonePe, Google Pay, Paytm, BHIM or any UPI app. Payee: <b>Chandrabhanu Sahu</b>.</p>
-        <dl>
-          <div class="row"><div><dt>UPI ID</dt><dd class="nowrap">8144152930-3@axl</dd></div><button class="copy" type="button" data-copy="8144152930-3@axl" aria-label="Copy UPI ID"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
-        </dl>
-        <a class="upi-app" href="upi://pay?pa=8144152930-3@axl&amp;pn=CHANDRABHANU%20SAHU&amp;cu=INR&amp;tn=AATA-2026%20registration">Pay with a UPI app</a>
-        <p class="upi-note">After paying by bank transfer or UPI, keep the transaction ID (UTR) or a screenshot as proof of payment.</p>
+      <div class="bank upi-card">
+        <img class="upi-qr" src="img/upi-b83c6dd354.png" width="180" height="180" alt="UPI QR code for paying Chandrabhanu Sahu">
+        <div class="upi-t">
+          <h3>QR code for receiving payment</h3>
+          <p>Or pay by UPI with PhonePe, Google Pay, Paytm or any UPI app. Payee: <b>Chandrabhanu Sahu</b>.</p>
+          <dl>
+            <div class="row"><div><dt>UPI ID</dt><dd class="nowrap">8144152930-3@axl</dd></div><button class="copy" type="button" data-copy="8144152930-3@axl" aria-label="Copy UPI ID"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+          </dl>
+          <a class="upi-app" href="upi://pay?pa=8144152930-3@axl&amp;pn=CHANDRABHANU%20SAHU&amp;cu=INR&amp;tn=AATA-2026%20registration">Pay with a UPI app</a>
+          <p class="upi-note">Keep the transaction ID (UTR) or a screenshot as proof of payment.</p>
+        </div>
       </div>
     </div>
     <div class="stay">
