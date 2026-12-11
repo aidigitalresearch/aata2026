@@ -883,6 +883,7 @@ p{margin:0 0 1em}
   #committees .tab .cnt{margin-left:6px}
   .tab-x{display:none}
 }
+@media (max-width:360px){#committees .tabs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#committees .tab{white-space:normal;line-height:1.2;text-align:center;font-size:.88rem}}
 @media (max-width:520px){
   .person{padding-left:6px!important;padding-right:6px!important}
   .person .role{white-space:nowrap;font-size:.68rem;padding:3px 7px;max-width:100%}
@@ -925,6 +926,50 @@ p{margin:0 0 1em}
   .spkm-item small{font-size:.7rem}
   .hero-show .slide-cap,.hero-show.photo-mode .slide-cap{display:none}
   .hero-show .dots{bottom:78px}
+}
+/* Venue: live map */
+#venue{padding-bottom:56px}
+@media (max-width:860px){#venue{padding-bottom:44px}}
+@media (min-width:901px){.reach{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:stretch}}
+.reach-info{display:flex;flex-direction:column}
+.reach-info .btn{align-self:flex-start;margin-top:auto}
+.reach-list li + li{border-top:1px solid var(--line)}
+.map-live{position:relative;min-height:440px;background:repeating-linear-gradient(0deg,transparent 0 46px,rgba(31,111,235,.08) 46px 48px),repeating-linear-gradient(90deg,transparent 0 46px,rgba(31,111,235,.08) 46px 48px),linear-gradient(150deg,#EEF2FE,#EAF7F5);box-shadow:0 24px 50px -34px rgba(18,26,61,.45),0 0 0 1px rgba(18,26,61,.08)}
+.map-live iframe{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0}
+.map-tag{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;border-radius:18px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 32px -16px rgba(18,26,61,.5)}
+.map-tag > div{flex:1;min-width:0}
+.map-tag b{display:block;font-weight:600;line-height:1.25}
+.map-tag > div span{display:block;font-size:.88rem;color:var(--muted)}
+.mt-pin{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#5B35D5,#1F6FEB)}
+.mt-pin svg{width:20px;height:20px}
+.map-tag a{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--panel);color:var(--ink);font-weight:500;font-size:.92rem;text-decoration:none}
+.map-tag a:hover{background:#E6E9F2}
+.map-tag a svg{width:15px;height:15px}
+@media (max-width:900px){.map-live{min-height:360px}}
+@media (max-width:520px){.map-live{min-height:320px}.map-tag{left:10px;right:10px;bottom:10px;gap:10px}.mt-pin{width:36px;height:36px}.map-tag a{padding:8px 11px;font-size:.85rem}.reach-info .btn{align-self:stretch;justify-content:center}}
+@media (max-width:440px){.map-tag a{font-size:0;gap:0;padding:10px}.map-tag a svg{width:16px;height:16px}}
+/* Hero buttons on phones: one line each */
+@media (max-width:640px){
+  .hero-show .hero-ctas{width:100%;justify-content:center;flex-wrap:nowrap}
+  .hero-show .hero-ctas .btn{flex:0 1 auto;white-space:nowrap;justify-content:center;padding:.55rem .85rem}
+  .hero-show .hero-ctas .hx2{display:none}
+}
+@media (max-width:400px){.hero-show .hero-ctas .btn{padding:.55rem .9rem}.hero-show .hero-ctas .btn svg{display:none}}
+@media (max-width:359px){.hero-show .hero-ctas{flex-wrap:wrap}.hero-show .hero-ctas .btn{flex:1 1 100%}}
+/* short phones: keep the hero, strip included, within one screen */
+@media (max-width:640px) and (max-height:700px){
+  .hero-show .hero-center{padding-top:68px!important}
+  .hero-eyebrow{font-size:.95rem;margin-bottom:4px}
+  .hero-show h1{font-size:1.8rem!important;max-width:15ch}
+  .hero-code{font-size:1.3rem;margin-top:4px}
+  .hero-info .hx{display:none}
+  .hero-show .hero-info{margin-top:10px;gap:6px}
+  .hero-show .hero-info li{padding:5px 11px;font-size:.84rem}
+  .hero-show .hero-ctas{margin-top:10px}
+  .hero-show .hero-ctas .btn{min-height:42px}
+  .hero-show .hero-count{margin-top:8px;padding:6px 8px;gap:6px}
+  .hero-show .count div{padding:3px 8px}
+  .hero-show .count b{font-size:1.15rem}
 }
 /* short laptop screens: keep the hero, strip included, within one screen */
 @media (min-width:641px) and (max-height:760px){
@@ -1020,12 +1065,12 @@ p{margin:0 0 1em}
     <p class="hero-code">AATA-2026</p>
     <ul class="hero-info">
       <li class="hi-1"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span>21 to 24 December 2026</span></li>
-      <li class="hi-2"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>P.G. Department of Chemistry, Panchayat College, Baragada, Odisha</span></li>
+      <li class="hi-2"><svg aria-hidden="true"><use href="#i-pin"/></svg><span><span class="hx">P.G. Department of Chemistry, </span>Panchayat College, Baragada, Odisha</span></li>
       <li class="hi-3"><svg aria-hidden="true"><use href="#i-flag"/></svg><span>Sponsored by DST, Odisha &amp; OSHEC, Odisha</span></li>
     </ul>
     <div class="hero-ctas">
-      <a class="btn btn-ink" href="#register" data-reg-cta><svg aria-hidden="true"><use href="#i-ticket"/></svg><span>Register by 15 December</span></a>
-      <a class="btn btn-glass" href="#papers"><svg aria-hidden="true"><use href="#i-doc"/></svg>Submit an abstract</a>
+      <a class="btn btn-ink" href="#register" data-reg-cta><svg aria-hidden="true"><use href="#i-ticket"/></svg><span>Register by 15 Dec<span class="hx2">ember</span></span></a>
+      <a class="btn btn-glass" href="#papers"><svg aria-hidden="true"><use href="#i-doc"/></svg><span>Submit <span class="hx2">an </span>abstract</span></a>
     </div>
     <div class="hero-count" aria-label="Countdown to the seminar">
       <span class="lab"><span class="led" aria-hidden="true"></span><span id="readout-title">Seminar begins in</span></span>
@@ -1427,9 +1472,12 @@ p{margin:0 0 1em}
           <li><svg aria-hidden="true"><use href="#i-train"/></svg><div><b>By rail and road</b><span>Baragada has good rail and road connections.</span></div></li>
           <li><svg aria-hidden="true"><use href="#i-pin"/></svg><div><b>Address</b><span>Department of Chemistry, Panchayat College, Ruhunia, Baragada 768 028, Odisha, India</span></div></li>
         </ul>
-        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Panchayat+College+Bargarh+Odisha" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ext"/></svg>Open in Google Maps</a>
+        <a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&amp;destination=Panchayat+College+Bargarh+Odisha" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ext"/></svg>Get directions</a>
       </div>
-      <div class="map map-card"><div><span class="pinwrap" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><b>Panchayat College, Baragada</b><span>Ruhunia, Baragada 768 028, Odisha</span><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Panchayat+College+Bargarh+Odisha" target="_blank" rel="noopener">View on Google Maps</a></div></div>
+      <div class="map map-live">
+        <iframe src="https://maps.google.com/maps?q=Panchayat%20College%2C%20Bargarh%2C%20Odisha&amp;z=15&amp;output=embed" title="Map showing Panchayat College, Baragada" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-tag"><span class="mt-pin" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><div><b>Panchayat College, Baragada</b><span>Ruhunia, Baragada, Odisha</span></div><a href="https://www.google.com/maps/search/?api=1&amp;query=Panchayat+College+Bargarh+Odisha" target="_blank" rel="noopener">Larger map<svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+      </div>
     </div>
   </div>
 </section>
