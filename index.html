@@ -463,7 +463,8 @@ p{margin:0 0 1em}
 .ccard .role{font-size:.92rem;color:var(--muted)}
 .ccard b{display:block;font-size:1.5rem;font-weight:500;margin:6px 0 18px;line-height:1.2;letter-spacing:-.02em}
 .ccard .acts{display:flex;flex-direction:column;gap:8px}
-.ccard a{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-height:46px;padding:8px 16px;border-radius:999px;background:var(--panel);font-weight:450;word-break:break-all;transition:background-color .2s}
+.ccard a{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-height:46px;padding:8px 16px;border-radius:999px;background:var(--panel);font-weight:450;word-break:normal;overflow-wrap:anywhere;transition:background-color .2s}
+@media (max-width:400px){.ccard a{padding:8px 14px;font-size:.93rem}.cbody{padding:16px 16px 20px}}
 .ccard a:hover{background:var(--panel-2);color:var(--ink)}
 .ccard a svg{width:19px;height:19px;flex:none}
 .addr{font-style:normal;line-height:1.7;color:var(--muted)}
@@ -635,7 +636,7 @@ p{margin:0 0 1em}
 .map-card::before{left:-10%;right:-10%;top:86%;height:10px;transform:rotate(-8deg)}
 .map-card::after{top:-10%;bottom:-10%;left:86%;width:8px;transform:rotate(14deg);background:rgba(14,165,183,.3)}
 .map-card > div{position:relative;z-index:1}
-.pinwrap{position:relative;width:72px;height:72px;margin:0 auto;display:grid;place-items:center}
+.pinwrap,.map-card span.pinwrap{position:relative;width:72px;height:72px;margin:0 auto;display:grid;place-items:center}
 .pinwrap::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(91,53,213,.18);animation:ping 2.4s ease-out infinite}
 .pinwrap svg{position:relative;width:56px;height:56px;padding:14px;border-radius:50%;color:#fff;background:linear-gradient(140deg,#5B35D5,#1F6FEB);box-shadow:0 14px 28px -12px rgba(46,47,138,.7)}
 @keyframes ping{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.7);opacity:0}}
