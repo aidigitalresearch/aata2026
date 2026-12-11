@@ -869,6 +869,18 @@ p{margin:0 0 1em}
   *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
 }
 @media print{.site-head,.mbar,.map,.hero-ctas,.copy,.hero canvas{display:none!important}}
+
+/* Phones: committee tabs as a 2x2 grid with short labels; role pills on one line */
+@media (max-width:560px){
+  .tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:4px}
+  .tab{display:flex;align-items:center;justify-content:center;padding:8px 6px;font-size:.92rem;white-space:nowrap}
+  .tab .cnt{margin-left:6px}
+  .tab-x{display:none}
+}
+@media (max-width:520px){
+  .person{padding-left:6px!important;padding-right:6px!important}
+  .person .role{white-space:nowrap;font-size:.68rem;padding:3px 7px;max-width:100%}
+}
 </style>
 </head>
 <body class="no-js">
@@ -1208,10 +1220,10 @@ p{margin:0 0 1em}
       <p class="lede">Faculty of Panchayat College, Baragada run the event, with guidance from national and local advisory committees.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Committees">
-      <button class="tab" role="tab" id="t-org" aria-controls="p-org" aria-selected="true">Organising committee<span class="cnt" aria-hidden="true">8</span></button>
+      <button class="tab" role="tab" id="t-org" aria-controls="p-org" aria-selected="true">Organising<span class="tab-x"> committee</span><span class="cnt" aria-hidden="true">8</span></button>
       <button class="tab" role="tab" id="t-nat" aria-controls="p-nat" aria-selected="false" tabindex="-1">National advisory<span class="cnt" aria-hidden="true">9</span></button>
       <button class="tab" role="tab" id="t-loc" aria-controls="p-loc" aria-selected="false" tabindex="-1">Local advisory<span class="cnt" aria-hidden="true">9</span></button>
-      <button class="tab" role="tab" id="t-exe" aria-controls="p-exe" aria-selected="false" tabindex="-1">Executive members<span class="cnt" aria-hidden="true">17</span></button>
+      <button class="tab" role="tab" id="t-exe" aria-controls="p-exe" aria-selected="false" tabindex="-1">Executive<span class="tab-x"> members</span><span class="cnt" aria-hidden="true">17</span></button>
     </div>
 
     <div class="panel" role="tabpanel" id="p-org" aria-labelledby="t-org">
