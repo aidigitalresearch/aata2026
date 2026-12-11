@@ -1054,7 +1054,7 @@ p{margin:0 0 1em}
 @media (prefers-reduced-motion:reduce){.lf-pages img{transition:none}}
 /* At a glance on phones: icon beside the text */
 @media (max-width:560px){
-  .glance-row{gap:10px}
+  .glance-row{gap:10px;grid-template-columns:1fr}
   .glance-row li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:start;padding:16px 16px 16px 14px;background:linear-gradient(100deg,var(--t),#fff 70%)}
   .glance-row svg{grid-row:1/4;margin:0}
   .glance-row span,.glance-row b,.glance-row em{grid-column:2}
